@@ -2,7 +2,6 @@ import {getProducts,deleteProduct} from '../../services/productService';
 import {useEffect,useState} from 'react';
 import { useNavigate } from 'react-router-dom';
 
-
 const ProductsPage = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -16,14 +15,13 @@ const ProductsPage = () => {
             console.error('Error fetching products:', error);
         } finally {
             setLoading(false);
-        }  
+        }   
     };
-
 
     const handleDelete = async (id) => {
         const confirmed = window.confirm('¿Estás seguro de que quieres eliminar este producto?');
         if (!confirmed) return;
-        try {  
+        try {   
             await deleteProduct(id);
             fetchProducts();
         } catch (error) {
@@ -31,11 +29,9 @@ const ProductsPage = () => {
         }
     };
 
-
     useEffect(() => {
         fetchProducts();
     }, []);
-
 
     if (loading) {
         return <div>Cargando productos...</div>;

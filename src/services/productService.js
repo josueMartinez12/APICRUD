@@ -1,6 +1,5 @@
 import api from '../api/axiosinstance';
 
-
 export const getProducts = ()=> api.get('/products');
 export const getProductById = (id)=> api.get(`/products/${id}`);
 export const createProduct = (productData)=> api.post('/products', productData);
